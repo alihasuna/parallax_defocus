@@ -1,0 +1,74 @@
+# Enhanced Parallax Defocus Pipeline Configuration
+# Copy this file and customize for your experiment
+
+microscope:
+  energy_keV: 200           # Beam energy
+  alpha_mrad: 20.0          # Convergence semi-angle
+  manufacturer: "Hitachi"
+  model: "HF-3300"
+
+calibration:
+  # Method: "bf_radius" (from convergence angle) or "ring_based" (from diffraction)
+  method: "bf_radius"
+  
+  # For ring-based calibration:
+  ring_material: "Au"       # Au, Si, Pt, Al, Cu
+  ring_hkl: "111"           # Miller indices
+  ring_radius_px: null      # Measure from diffraction pattern
+  
+  # Scan calibration (nm per volt) - if not in .hp metadata
+  nm_per_V: null            # Leave null to use metadata
+
+parallax:
+  edge_blend: 8             # Edge blending for preprocessing
+  alignment_bins:           # Binning schedule for alignment
+    - 32
+    - 32
+    - 32
+    - 32
+    - 16
+    - 16
+    - 8
+    - 8
+  max_aberration_order: 4   # Max radial order for fit
+  fit_shifts: true          # Fit aberrations to BF shifts
+  recenter: false           # Pre-recenter patterns (usually false)
+
+# Objective lens currents for focus states (instrument units)
+currents:
+  focus: 11.0440
+  under: 11.0340
+  over: 11.0540
+
+output:
+  save_diagnostics: true
+  include_supervisor_outputs: true   # Generate full supervisor-style figures
+  formats:
+    - csv
+    - json
+  diagnostic_plots:
+    - scan_coords_volts
+    - scan_coords_nm
+    - scan_surfaces
+    - dp_mean
+    - dp_max
+    - bf_detector_overlay
+    - adf_detector_overlay
+    - mean_cbed
+    - bright_field
+    - annular_dark_field
+    - adf_background_mask
+    - support_diff_mean
+    - particle_diff_mean
+    - probe_kernel
+    - selected_positions
+    - bvm_raw
+    - bvm_bg_norm
+    - bragg_radial_hist
+    - shift_field
+    - aberration_summary
+
+processing:
+  device: "cpu"             # "cpu" or "gpu"
+  subtract_background: false
+  background_percentile: 50
