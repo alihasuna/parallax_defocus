@@ -1,7 +1,6 @@
 # Enhanced Parallax Defocus Pipeline
 
-A production-ready py4DSTEM-based toolkit for estimating objective defocus (C₁) from Merlin 4D-STEM `.hp` datasets. Supports rectangular grid and hexagonal spiral scan patterns, ring-based Q-space calibration, higher-order aberration fitting, and publication-quality diagnostics.
-
+A py4DSTEM-based toolkit for estimating objective defocus (C₁) from Merlin 4D-STEM `.hp` datasets. Supports rectangular grid and hexagonal spiral scan patterns, ring-based Q-space calibration, higher-order aberration fitting.
 ---
 
 ## Table of Contents
@@ -56,7 +55,7 @@ image_plane/enhanced/
 ├── run_defocus_pipeline.py    # CLI entry point (single / batch / diagnose)
 ├── enhanced_parallax.py       # Core parallax defocus estimation engine
 ├── enhanced_hp_loader.py      # .hp file loader with Q-space calibration
-├── diagnostics.py             # Publication-quality diagnostic plots
+├── diagnostics.py             #  diagnostic plots
 ├── physics_constants.py       # Physical constants, wavelength, d-spacings
 ├── config_template.yaml       # YAML config template (for reference)
 ├── test_physics_parity.py     # Unit tests (pytest)
